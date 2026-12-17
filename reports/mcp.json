@@ -1,0 +1,152 @@
+{
+  "timestamp_utc": "2026-12-17T19:26:28.348428+00:00",
+  "transport": {
+    "stdio": {
+      "tools": [
+        "add",
+        "convert_temperature",
+        "get_weather"
+      ],
+      "prompts": [
+        "explain_topic"
+      ],
+      "resources": [
+        "entry-weather-example://weather-letter",
+        "info-excursion://Paris-trips",
+        "info-excursion://Yekaterinburg-trips"
+      ],
+      "samples": 30,
+      "median_ms": 4.226,
+      "p95_ms": 4.967
+    },
+    "streamable-http": {
+      "tools": [
+        "add",
+        "convert_temperature",
+        "get_weather"
+      ],
+      "prompts": [
+        "explain_topic"
+      ],
+      "resources": [
+        "entry-weather-example://weather-letter",
+        "info-excursion://Paris-trips",
+        "info-excursion://Yekaterinburg-trips"
+      ],
+      "samples": 30,
+      "median_ms": 7.138,
+      "p95_ms": 8.426
+    }
+  },
+  "prompts": [
+    {
+      "topic": "Дроби",
+      "value": "Can you explain Дроби in a beginner friendly manner with simple wordings and no technical jargon. Include Concept & Examples."
+    },
+    {
+      "topic": "Теорема CAP и согласованность",
+      "value": "Can you explain Теорема CAP и согласованность in a beginner friendly manner with simple wordings and no technical jargon. Include Concept & Examples."
+    },
+    {
+      "topic": "",
+      "error": "Error rendering prompt explain_topic.",
+      "type": "McpError"
+    },
+    {
+      "topic": "12345",
+      "error": "Error rendering prompt explain_topic.",
+      "type": "McpError"
+    }
+  ],
+  "revised_prompt": "Объясни тему «Теорема CAP и согласованность» по-русски для новичка. Выведи ровно три строки с подписями «Определение:», «Аналогия:» и «Проверка:». В последней строке задай один вопрос без ответа.",
+  "resources": {
+    "original": {
+      "entry-weather-example://weather-letter": "Синоптики говорят, что в вашем далеком краю сегодня ...\n",
+      "info-excursion://Paris-trips": "Экскурсия 1: Лувр\n",
+      "info-excursion://Yekaterinburg-trips": "Учебные данные. Маршрут: Плотинка, Исторический сквер и набережная Исети. Продолжительность прогулки 90 минут.\n"
+    },
+    "revised": {
+      "entry-weather-example://weather-letter": "Начинай прогноз словами «Погодная сводка:». Затем укажи температуру и ветер. Если данных нет, прямо сообщи об этом.\n",
+      "info-excursion://Paris-trips": "Учебные данные. Экскурсия 1: Лувр. Продолжительность 2 часа. Экскурсия 2: прогулка по Монмартру. Продолжительность 90 минут.\n",
+      "info-excursion://Yekaterinburg-trips": "Учебные данные. Маршрут: Плотинка, Исторический сквер и набережная Исети. Продолжительность прогулки 90 минут.\n"
+    }
+  },
+  "add": [
+    {
+      "a": 2,
+      "b": 2,
+      "value": "4"
+    },
+    {
+      "a": -10,
+      "b": 4,
+      "value": "-6"
+    },
+    {
+      "a": -3,
+      "b": -7,
+      "value": "-10"
+    },
+    {
+      "a": "7",
+      "b": "8",
+      "value": "15"
+    },
+    {
+      "a": "abc",
+      "b": "xyz",
+      "error": "2 validation errors for call[add]\na\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='abc', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing\nb\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='xyz', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.14/v/int_parsing",
+      "type": "ToolError"
+    }
+  ],
+  "temperature": [
+    {
+      "value": 68.0,
+      "unit": "F"
+    },
+    {
+      "value": 0.0,
+      "unit": "C"
+    }
+  ],
+  "weather": [
+    {
+      "city": "Paris",
+      "value": "Погода в Paris: 10.3 °C, ветер 10.3 км/ч."
+    },
+    {
+      "city": "PARIS",
+      "value": "Погода в Paris: 10.3 °C, ветер 10.3 км/ч."
+    },
+    {
+      "city": "paris",
+      "value": "Погода в Paris: 10.3 °C, ветер 10.3 км/ч."
+    },
+    {
+      "city": "London",
+      "value": "Погода в London: 9.7 °C, ветер 15.1 км/ч."
+    },
+    {
+      "city": "Yekaterinburg",
+      "value": "Погода в Yekaterinburg: -8.8 °C, ветер 7.8 км/ч."
+    },
+    {
+      "city": "Zzqxxvvq",
+      "value": "Город не найден."
+    }
+  ],
+  "weather_errors_simulated": {
+    "timeout": {
+      "error": "Open-Meteo не ответил вовремя.",
+      "type": "ToolError"
+    },
+    "http_503": {
+      "error": "Open-Meteo вернул HTTP 503.",
+      "type": "ToolError"
+    },
+    "invalid_payload": {
+      "error": "Ответ Open-Meteo имеет неожиданный формат.",
+      "type": "ToolError"
+    }
+  }
+}

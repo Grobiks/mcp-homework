@@ -1,0 +1,27 @@
+{
+  "version": "0.21.1",
+  "stdio": {
+    "content": [
+      {
+        "type": "text",
+        "text": "12"
+      }
+    ],
+    "structuredContent": {
+      "result": "12"
+    },
+    "isError": false
+  },
+  "streamable-http": {
+    "content": [
+      {
+        "type": "text",
+        "text": "12"
+      }
+    ],
+    "structuredContent": {
+      "result": "12"
+    },
+    "isError": false
+  }
+}
